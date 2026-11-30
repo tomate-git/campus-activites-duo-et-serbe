@@ -1,6 +1,6 @@
 <?php
 $serveur = "localhost";
-$nomBDD = "sle_boite_a_idee";
+$nomBDD = "campus_activites";
 $utilisateur = "root";
 $motDePasse = "";
 $dsn = "mysql:host=" . $serveur
