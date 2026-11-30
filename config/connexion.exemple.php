@@ -1,9 +1,13 @@
 <?php
+$serveur = "localhost";
+$nomBDD = "campus_activites";
+$utilisateur = "root";
+$motDePasse = "";
+$dsn = "mysql:host=" . $serveur
+    . ";dbname=" . $nomBDD
+    . ";charset=utf8mb4";
 
-return [
-    'hote' => '127.0.0.1',
-    'port' => 3306,
-    'base' => 'campus_activites',
-    'utilisateur' => 'VOTRE_UTILISATEUR',
-    'mot_de_passe' => '',
-];
+$pdo = new PDO($dsn, $utilisateur, $motDePasse);
+$pdo->setAttribute(
+    PDO::ATTR_ERRMODE,
+    PDO::ERRMODE_EXCEPTION
