@@ -65,7 +65,7 @@ require __DIR__ . "/../../src/inclusions/entete.php";
                             <a class="btn btn-outline-primary btn-sm" href="inscrits_activite.php?id=<?= (int) $activite["id"] ?>">Inscrits</a>
                             <?php if ($modifiable): ?>
                                 <a class="btn btn-outline-secondary btn-sm" href="modifier_activite.php?id=<?= (int) $activite["id"] ?>">Modifier</a>
-                                <form method="post" action="../traitements/traitement_annuler_activite.php" class="m-0">
+                                <form method="post" action="../../src/traitements/traitement_annuler_activite.php" class="m-0">
                                     <input type="hidden" name="id_activite" value="<?= (int) $activite["id"] ?>">
                                     <button class="btn btn-outline-danger btn-sm" type="submit">Annuler l'activité</button>
                                 </form>

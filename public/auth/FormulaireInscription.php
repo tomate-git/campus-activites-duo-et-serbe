@@ -12,7 +12,7 @@ require __DIR__ . "/../../src/inclusions/entete.php";
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
             <h1 class="mb-4">Créer un compte</h1>
-            <form action="../traitements/traitement_inscription.php" method="post">
+            <form action="../../src/traitements/traitement_inscription.php" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="nom">Nom</label>
                     <input class="form-control" type="text" name="nom" id="nom" maxlength="80" required>

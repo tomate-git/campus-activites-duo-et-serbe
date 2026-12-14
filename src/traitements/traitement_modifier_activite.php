@@ -4,20 +4,20 @@ require_once __DIR__ . "/../../src/bdd/connexion.php";
 $pdo = connecterBase();
 
 if (!isset($_SESSION["membre_id"])) {
-    header("Location: ../auth/FormulaireConnexion.php?erreur=connexion_requise");
+    header("Location: ../../public/auth/FormulaireConnexion.php?erreur=connexion_requise");
     exit;
 }
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../activites/mes_activites.php");
+    header("Location: ../../public/activites/mes_activites.php");
     exit;
 }
 if (!isset($_POST["id_activite"]) || !is_string($_POST["id_activite"])) {
-    header("Location: ../activites/mes_activites.php?erreur=activite_introuvable");
+    header("Location: ../../public/activites/mes_activites.php?erreur=activite_introuvable");
     exit;
 }
 $id = filter_var($_POST["id_activite"], FILTER_VALIDATE_INT);
 if ($id === false || $id < 1) {
-    header("Location: ../activites/mes_activites.php?erreur=activite_introuvable");
+    header("Location: ../../public/activites/mes_activites.php?erreur=activite_introuvable");
     exit;
 }
 $membreId = (int) $_SESSION["membre_id"];
@@ -31,19 +31,19 @@ $requete->execute(["id" => $id, "id_comptage" => $id]);
 $activite = $requete->fetch(PDO::FETCH_ASSOC);
 
 if ($activite === false) {
-    header("Location: ../activites/mes_activites.php?erreur=activite_introuvable");
+    header("Location: ../../public/activites/mes_activites.php?erreur=activite_introuvable");
     exit;
 }
 if ((int) $activite["createur_id"] !== $membreId) {
-    header("Location: ../activites/mes_activites.php?erreur=droits");
+    header("Location: ../../public/activites/mes_activites.php?erreur=droits");
     exit;
 }
 if ($activite["etat"] !== "ouverte" || (int) $activite["passee"] === 1) {
-    header("Location: ../activites/mes_activites.php?erreur=non_modifiable");
+    header("Location: ../../public/activites/mes_activites.php?erreur=non_modifiable");
     exit;
 }
 
-$retour = "../activites/modifier_activite.php?id=" . $id . "&erreur=";
+$retour = "../../public/activites/modifier_activite.php?id=" . $id . "&erreur=";
 require __DIR__ . "/../../src/inclusions/validation_activite.php";
 
 // La capacité ne peut pas descendre sous le nombre d'inscrits
@@ -68,5 +68,5 @@ $requete->execute([
     "id" => $id,
     "createur_id" => $membreId
 ]);
-header("Location: ../activites/mes_activites.php?message=modification_ok", true, 303);
+header("Location: ../../public/activites/mes_activites.php?message=modification_ok", true, 303);
 exit;

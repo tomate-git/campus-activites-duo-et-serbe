@@ -28,7 +28,6 @@ Si le professeur fournit une adresse via Wamp/Apache, utilisez celle-ci avec `pu
 
 1. `sql/02_evolution.sql` : schéma complet et données de départ.
 2. `sql/03_etat_activite.sql` : ajoute l'état d'une activité (`ouverte` ou `annulee`). À importer une seule fois.
-3. `sql/04_comptes_demo.sql` (facultatif) : donne le mot de passe de test `Campus2026!` aux trois comptes fictifs de 02 (leurs hachages d'origine sont des textes à remplacer, aucune connexion n'est possible sans cela).
 
 Rattachement des activités initiales : le script 02 insère déjà les quatre activités avec leur catégorie (Atelier, Numérique, Rencontre, Sport) et leur organisateur (activités 1 et 2 : Claire Martin, activités 3 et 4 : Lucas Durand). Il n'y a rien à rattacher à la main. Les dates sont calculées le jour de l'import ; pour tester une activité passée, modifier sa date en base.
 

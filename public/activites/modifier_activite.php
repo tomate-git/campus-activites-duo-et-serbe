@@ -48,7 +48,7 @@ require __DIR__ . "/../../src/inclusions/entete.php";
     <div class="row justify-content-center">
         <div class="col-md-9 col-lg-7">
             <h1 class="mb-4">Modifier l'activité</h1>
-            <form action="../traitements/traitement_modifier_activite.php" method="post">
+            <form action="../../src/traitements/traitement_modifier_activite.php" method="post">
                 <input type="hidden" name="id_activite" value="<?= (int) $activite["id"] ?>">
                 <div class="mb-3">
                     <label class="form-label" for="titre">Titre</label>

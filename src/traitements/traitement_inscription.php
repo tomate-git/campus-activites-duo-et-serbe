@@ -5,18 +5,18 @@ $pdo = connecterBase();
 
 // 1. Je récupère
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../auth/FormulaireInscription.php");
+    header("Location: ../../public/auth/FormulaireInscription.php");
     exit;
 }
 if (!isset($_POST["nom"], $_POST["prenom"], $_POST["email"],
            $_POST["mot_de_passe"], $_POST["confirmation"])) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=champs_manquants");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=champs_manquants");
     exit;
 }
 if (!is_string($_POST["nom"]) || !is_string($_POST["prenom"])
     || !is_string($_POST["email"]) || !is_string($_POST["mot_de_passe"])
     || !is_string($_POST["confirmation"])) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=donnees_invalides");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=donnees_invalides");
     exit;
 }
 $nom = trim($_POST["nom"]);
@@ -27,23 +27,23 @@ $confirmation = $_POST["confirmation"];
 
 // 2. Je valide
 if ($nom === "" || $prenom === "" || $email === "") {
-    header("Location: ../auth/FormulaireInscription.php?erreur=champs_vides");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=champs_vides");
     exit;
 }
 if (strlen($nom) > 80 || strlen($prenom) > 80 || strlen($email) > 150) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=champs_trop_longs");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=champs_trop_longs");
     exit;
 }
 if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=email_invalide");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=email_invalide");
     exit;
 }
 if (strlen($motDePasse) < 8) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=mdp_court");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=mdp_court");
     exit;
 }
 if ($motDePasse !== $confirmation) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=confirmation");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=confirmation");
     exit;
 }
 
@@ -52,7 +52,7 @@ $sql = "SELECT id FROM compte WHERE email = :email";
 $requete = $pdo->prepare($sql);
 $requete->execute(["email" => $email]);
 if ($requete->fetch(PDO::FETCH_ASSOC) !== false) {
-    header("Location: ../auth/FormulaireInscription.php?erreur=email_utilise");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=email_utilise");
     exit;
 }
 
@@ -70,8 +70,8 @@ try {
     ]);
 } catch (PDOException $e) {
     // La contrainte UNIQUE protège aussi contre deux inscriptions simultanées. Pas de détail SQL affiché.
-    header("Location: ../auth/FormulaireInscription.php?erreur=inscription_impossible");
+    header("Location: ../../public/auth/FormulaireInscription.php?erreur=inscription_impossible");
     exit;
 }
-header("Location: ../auth/FormulaireConnexion.php?message=inscription_ok", true, 303);
+header("Location: ../../public/auth/FormulaireConnexion.php?message=inscription_ok", true, 303);
 exit;

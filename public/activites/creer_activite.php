@@ -16,7 +16,7 @@ require __DIR__ . "/../../src/inclusions/entete.php";
     <div class="row justify-content-center">
         <div class="col-md-9 col-lg-7">
             <h1 class="mb-4">Proposer une activité</h1>
-            <form action="../traitements/traitement_creer_activite.php" method="post">
+            <form action="../../src/traitements/traitement_creer_activite.php" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="titre">Titre</label>
                     <input class="form-control" type="text" name="titre" id="titre" maxlength="120" required>

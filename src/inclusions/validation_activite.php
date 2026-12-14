@@ -1,6 +1,6 @@
 <?php
 // Contrôle des champs d'une activité, partagé par la création et la modification.
-// Avant l'inclusion : $pdo (connexion) et $retour (début de l'URL de retour, ex. "../activites/creer_activite.php?erreur=").
+// Avant l'inclusion : $pdo (connexion) et $retour (début de l'URL de retour, ex. "../../public/activites/creer_activite.php?erreur=").
 // Après l'inclusion : $titre, $description, $dateSql, $lieu, $capacite, $categorieId sont valides
 // (en cas d'erreur, on redirige avec un code et le script s'arrête).
 

@@ -59,7 +59,7 @@ require __DIR__ . "/../../src/inclusions/entete.php";
                     <td><?= h(date("d/m/Y", strtotime($inscription["date_inscription"]))) ?></td>
                     <td>
                         <?php if ($inscription["etat"] === "ouverte" && (int) $inscription["passee"] === 0): ?>
-                            <form method="post" action="../traitements/traitement_desistement.php" class="m-0">
+                            <form method="post" action="../../src/traitements/traitement_desistement.php" class="m-0">
                                 <input type="hidden" name="id_activite" value="<?= (int) $inscription["id"] ?>">
                                 <button class="btn btn-outline-danger btn-sm" type="submit">Se désister</button>
                             </form>

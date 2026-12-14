@@ -5,24 +5,24 @@ $pdo = connecterBase();
 
 // Droits : il faut être connecté, la protection du formulaire ne suffit pas
 if (!isset($_SESSION["membre_id"])) {
-    header("Location: ../auth/FormulaireConnexion.php?erreur=connexion_requise");
+    header("Location: ../../public/auth/FormulaireConnexion.php?erreur=connexion_requise");
     exit;
 }
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../activites/activites.php");
+    header("Location: ../../public/activites/activites.php");
     exit;
 }
 if (!isset($_POST["id_activite"]) || !is_string($_POST["id_activite"])) {
-    header("Location: ../activites/activites.php?erreur=activite_introuvable");
+    header("Location: ../../public/activites/activites.php?erreur=activite_introuvable");
     exit;
 }
 $idActivite = filter_var($_POST["id_activite"], FILTER_VALIDATE_INT);
 if ($idActivite === false || $idActivite < 1) {
-    header("Location: ../activites/activites.php?erreur=activite_introuvable");
+    header("Location: ../../public/activites/activites.php?erreur=activite_introuvable");
     exit;
 }
 $membreId = (int) $_SESSION["membre_id"];
-$retour = "../activites/activites.php?id=" . $idActivite . "&erreur=";
+$retour = "../../public/activites/activites.php?id=" . $idActivite . "&erreur=";
 
 // L'activité existe-t-elle, et dans quel état ?
 $sql = "SELECT createur_id, capacite, etat, (date_activite < NOW()) AS passee,
@@ -32,7 +32,7 @@ $requete = $pdo->prepare($sql);
 $requete->execute(["id" => $idActivite, "id_comptage" => $idActivite]);
 $activite = $requete->fetch(PDO::FETCH_ASSOC);
 if ($activite === false) {
-    header("Location: ../activites/activites.php?erreur=activite_introuvable");
+    header("Location: ../../public/activites/activites.php?erreur=activite_introuvable");
     exit;
 }
 
@@ -77,5 +77,5 @@ try {
     }
     exit;
 }
-header("Location: ../activites/mes_inscriptions.php?message=participation_ok", true, 303);
+header("Location: ../../public/activites/mes_inscriptions.php?message=participation_ok", true, 303);
 exit;

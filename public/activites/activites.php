@@ -108,14 +108,14 @@ require __DIR__ . '/../../src/inclusions/entete.php';
         <?php elseif ($dejaInscrit): ?>
             <p class="alert alert-success">Vous êtes inscrit à cette activité.</p>
             <?php if ($ouverte && !$passee): ?>
-                <form method="post" action="../traitements/traitement_desistement.php">
+                <form method="post" action="../../src/traitements/traitement_desistement.php">
                     <input type="hidden" name="id_activite" value="<?= (int) $activite['id'] ?>">
                     <button class="btn btn-outline-danger btn-sm" type="submit">Se désister</button>
                 </form>
             <?php endif; ?>
         <?php elseif ($ouverte && !$passee): ?>
             <?php if ($places > 0): ?>
-                <form method="post" action="../traitements/traitement_participer.php">
+                <form method="post" action="../../src/traitements/traitement_participer.php">
                     <input type="hidden" name="id_activite" value="<?= (int) $activite['id'] ?>">
                     <button class="btn btn-primary" type="submit">S'inscrire à cette activité</button>
                 </form>

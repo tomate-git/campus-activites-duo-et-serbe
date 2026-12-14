@@ -11,7 +11,7 @@ require __DIR__ . "/../../src/inclusions/entete.php";
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-5">
             <h1 class="mb-4">Connexion</h1>
-            <form action="../traitements/traitement_connexion.php" method="post">
+            <form action="../../src/traitements/traitement_connexion.php" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="email">Adresse électronique</label>
                     <input class="form-control" type="email" name="email" id="email" required>
